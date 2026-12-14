@@ -46,13 +46,15 @@
 <body class="bg-white text-brand-ink antialiased">
 
 
+
 {{-- ============ NAVBAR ============ --}}
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand-ink/5">
+
     <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-20">
 
+        {{-- LOGO DAN NAMA BRAND --}}
         <a href="{{ route('beranda') }}" class="flex items-center gap-3">
 
-            {{-- LOGO --}}
             <span class="inline-flex h-12 w-12 items-center justify-center">
                 <img
                     src="{{ asset('image/logo.jpeg') }}"
@@ -61,59 +63,164 @@
                 >
             </span>
 
-            {{-- NAMA --}}
             <span class="leading-tight">
-                <span class="block font-display font-bold text-lg">Nippon Tomoki</span>
-                <span class="block text-xs tracking-wide text-brand-gray -mt-0.5">Indonesia</span>
+                <span class="block font-display font-bold text-lg">
+                    Nippon Tomoki
+                </span>
+
+                <span class="block text-xs tracking-wide text-brand-gray -mt-0.5">
+                    Indonesia
+                </span>
             </span>
 
         </a>
 
 
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
-                <a href="{{ route('beranda') }}"
-                   class="hover:text-brand-red transition-colors {{ request()->routeIs('beranda') ? 'text-brand-red' : 'text-brand-ink' }}">Beranda</a>
-                <a href="{{ route('tentang-kami') }}"
-                   class="hover:text-brand-red transition-colors {{ request()->routeIs('tentang-kami') ? 'text-brand-red' : 'text-brand-ink' }}">Tentang Kami</a>
-                <a href="{{ route('layanan') }}"
-                   class="hover:text-brand-red transition-colors {{ request()->routeIs('layanan') ? 'text-brand-red' : 'text-brand-ink' }}">Layanan</a>
-                <a href="{{ route('galeri') }}"
-                   class="hover:text-brand-red transition-colors {{ request()->routeIs('galeri') ? 'text-brand-red' : 'text-brand-ink' }}">Galeri</a>          
-                <a href="{{ route('kontak') }}"
-                   class="hover:text-brand-red transition-colors {{ request()->routeIs('kontak') ? 'text-brand-red' : 'text-brand-ink' }}">Kontak</a>
-            </nav>
+        {{-- NAVBAR DESKTOP --}}
+        <nav class="hidden md:flex items-center gap-6 font-medium text-sm">
 
-            <a href="{{ $waLink ?? route('konsultasi-gratis') }}" target="_blank" rel="noopener"
-               class="hidden md:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
-                Konsultasi Gratis
+            <a href="{{ route('beranda') }}"
+               class="hover:text-brand-red transition-colors {{ request()->routeIs('beranda') ? 'text-brand-red' : 'text-brand-ink' }}">
+                {{ __('Beranda') }}
             </a>
 
-            {{-- Mobile menu toggle --}}
-            <button id="menuBtn" class="md:hidden p-2" aria-label="Buka menu">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
-        </div>
-
-        {{-- Mobile menu --}}
-        <div id="mobileMenu" class="hidden md:hidden border-t border-brand-ink/5 px-6 py-4 space-y-3">
-            <a href="{{ route('beranda') }}" class="block font-medium">Beranda</a>
-            <a href="{{ route('tentang-kami') }}" class="block font-medium">Tentang Kami</a>
-            <a href="{{ route('layanan') }}" class="block font-medium">Layanan</a>
-            <a href="{{ route('galeri') }}" class="block font-medium">Galeri</a>
-            <a href="{{ route('kontak') }}" class="block font-medium">Kontak</a>
-            <a href="{{ $waLink ?? route('konsultasi-gratis') }}" target="_blank" rel="noopener"
-               class="block text-center bg-brand-red text-white font-semibold px-5 py-2.5 rounded-full">
-                Konsultasi Gratis
+            <a href="{{ route('tentang-kami') }}"
+               class="hover:text-brand-red transition-colors {{ request()->routeIs('tentang-kami') ? 'text-brand-red' : 'text-brand-ink' }}">
+                {{ __('Tentang Kami') }}
             </a>
-        </div>
-    </header>
 
-    {{-- ============ MAIN CONTENT ============ --}}
-    <main>
-        @yield('content')
-    </main>
+            <a href="{{ route('layanan') }}"
+               class="hover:text-brand-red transition-colors {{ request()->routeIs('layanan') ? 'text-brand-red' : 'text-brand-ink' }}">
+                {{ __('Layanan') }}
+            </a>
+
+            <a href="{{ route('galeri') }}"
+               class="hover:text-brand-red transition-colors {{ request()->routeIs('galeri') ? 'text-brand-red' : 'text-brand-ink' }}">
+                {{ __('Galeri') }}
+            </a>
+
+            <a href="{{ route('kontak') }}"
+               class="hover:text-brand-red transition-colors {{ request()->routeIs('kontak') ? 'text-brand-red' : 'text-brand-ink' }}">
+                {{ __('Kontak') }}
+            </a>
+
+        </nav>
+
+
+        {{-- LANGUAGE SWITCHER DESKTOP --}}
+        <form action="{{ route('change.language') }}" method="POST" class="hidden md:block">
+            @csrf
+
+            <select
+                name="locale"
+                onchange="this.form.submit()"
+                class="text-sm border border-gray-200 rounded-full px-3 py-2 bg-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red"
+            >
+                <option value="id" {{ app()->getLocale() == 'id' ? 'selected' : '' }}>
+                    🇮🇩 Indonesia
+                </option>
+
+                <option value="ja" {{ app()->getLocale() == 'ja' ? 'selected' : '' }}>
+                    🇯🇵 日本語
+                </option>
+            </select>
+        </form>
+
+
+        {{-- TOMBOL KONSULTASI DESKTOP --}}
+        <a href="{{ $waLink ?? route('konsultasi-gratis') }}"
+           target="_blank"
+           rel="noopener"
+           class="hidden md:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+
+            {{ __('Konsultasi Gratis') }}
+
+        </a>
+
+
+        {{-- MOBILE MENU TOGGLE --}}
+        <button
+            id="menuBtn"
+            class="md:hidden p-2"
+            aria-label="Buka menu"
+            aria-expanded="false"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 class="h-6 w-6"
+                 fill="none"
+                 viewBox="0 0 24 24"
+                 stroke="currentColor">
+
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16" />
+
+            </svg>
+        </button>
+
+    </div>
+
+
+    {{-- MOBILE MENU --}}
+    <div id="mobileMenu"
+         class="hidden md:hidden border-t border-brand-ink/5 px-6 py-4 space-y-3">
+
+        <a href="{{ route('beranda') }}" class="block font-medium">
+            {{ __('Beranda') }}
+        </a>
+
+        <a href="{{ route('tentang-kami') }}" class="block font-medium">
+            {{ __('Tentang Kami') }}
+        </a>
+
+        <a href="{{ route('layanan') }}" class="block font-medium">
+            {{ __('Layanan') }}
+        </a>
+
+        <a href="{{ route('galeri') }}" class="block font-medium">
+            {{ __('Galeri') }}
+        </a>
+
+        <a href="{{ route('kontak') }}" class="block font-medium">
+            {{ __('Kontak') }}
+        </a>
+
+
+        {{-- LANGUAGE SWITCHER MOBILE --}}
+        <form action="{{ route('change.language') }}" method="POST">
+            @csrf
+
+            <select
+                name="locale"
+                onchange="this.form.submit()"
+                class="w-full border border-gray-200 rounded-lg px-3 py-2 bg-white"
+            >
+                <option value="id" {{ app()->getLocale() == 'id' ? 'selected' : '' }}>
+                    🇮🇩 Indonesia
+                </option>
+
+                <option value="ja" {{ app()->getLocale() == 'ja' ? 'selected' : '' }}>
+                    🇯🇵 日本語
+                </option>
+            </select>
+        </form>
+
+
+        {{-- TOMBOL KONSULTASI MOBILE --}}
+        <a href="{{ $waLink ?? route('konsultasi-gratis') }}"
+           target="_blank"
+           rel="noopener"
+           class="block text-center bg-brand-red text-white font-semibold px-5 py-2.5 rounded-full">
+
+            {{ __('Konsultasi Gratis') }}
+
+        </a>
+
+    </div>
+
+</header>
+
 
    {{-- ============ FOOTER ============ --}}
 <footer class="bg-brand-ink text-white mt-24">

@@ -1,19 +1,21 @@
+
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="{{ app()->getLocale() }}" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Nippon Tomoki Indonesia — Lembaga Pelatihan Kerja Jepang')</title>
-    <meta name="description" content="@yield('meta_description', 'Nippon Tomoki Indonesia, lembaga pelatihan bahasa dan kerja Jepang. Konsultasi gratis, cepat lewat WhatsApp.')">
+
+    <title>@yield('title', __('Nippon Tomoki Indonesia — Lembaga Pelatihan Kerja Jepang'))</title>
+
+    <meta name="description" content="@yield('meta_description', __('Nippon Tomoki Indonesia, lembaga pelatihan bahasa dan kerja Jepang. Konsultasi gratis, cepat lewat WhatsApp.'))">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    {{-- Tailwind lewat CDN untuk kemudahan setup awal.
-         Untuk produksi, pindahkan konfigurasi ini ke tailwind.config.js
-         dan build lewat Vite (lihat resources/css/app.css). --}}
     <script src="https://cdn.tailwindcss.com"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -37,28 +39,33 @@
     </script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; color: #22201F; }
-        h1, h2, h3, .font-display { font-family: 'Sora', sans-serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #22201F;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Sora', sans-serif;
+        }
     </style>
 
     @stack('styles')
 </head>
+
 <body class="bg-white text-brand-ink antialiased">
 
-
-
-{{-- ============ NAVBAR ============ --}}
+{{-- NAVBAR --}}
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand-ink/5">
 
     <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-20">
 
-        {{-- LOGO DAN NAMA BRAND --}}
+        {{-- LOGO --}}
         <a href="{{ route('beranda') }}" class="flex items-center gap-3">
 
             <span class="inline-flex h-12 w-12 items-center justify-center">
                 <img
                     src="{{ asset('image/logo.jpeg') }}"
-                    alt="Logo Nippon Tomoki"
+                    alt="{{ __('Logo Nippon Tomoki') }}"
                     class="h-12 w-12 object-contain"
                 >
             </span>
@@ -74,7 +81,6 @@
             </span>
 
         </a>
-
 
         {{-- NAVBAR DESKTOP --}}
         <nav class="hidden md:flex items-center gap-6 font-medium text-sm">
@@ -106,8 +112,7 @@
 
         </nav>
 
-
-        {{-- LANGUAGE SWITCHER DESKTOP --}}
+        {{-- SWITCH BAHASA DESKTOP --}}
         <form action="{{ route('change.language') }}" method="POST" class="hidden md:block">
             @csrf
 
@@ -126,23 +131,20 @@
             </select>
         </form>
 
-
-        {{-- TOMBOL KONSULTASI DESKTOP --}}
+        {{-- TOMBOL KONSULTASI --}}
         <a href="{{ $waLink ?? route('konsultasi-gratis') }}"
            target="_blank"
            rel="noopener"
            class="hidden md:inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
-
             {{ __('Konsultasi Gratis') }}
-
         </a>
 
-
-        {{-- MOBILE MENU TOGGLE --}}
+        {{-- MOBILE BUTTON --}}
         <button
             id="menuBtn"
+            type="button"
             class="md:hidden p-2"
-            aria-label="Buka menu"
+            aria-label="{{ __('Buka menu') }}"
             aria-expanded="false"
         >
             <svg xmlns="http://www.w3.org/2000/svg"
@@ -155,12 +157,10 @@
                       stroke-linejoin="round"
                       stroke-width="2"
                       d="M4 6h16M4 12h16M4 18h16" />
-
             </svg>
         </button>
 
     </div>
-
 
     {{-- MOBILE MENU --}}
     <div id="mobileMenu"
@@ -186,8 +186,7 @@
             {{ __('Kontak') }}
         </a>
 
-
-        {{-- LANGUAGE SWITCHER MOBILE --}}
+        {{-- SWITCH BAHASA MOBILE --}}
         <form action="{{ route('change.language') }}" method="POST">
             @csrf
 
@@ -206,243 +205,136 @@
             </select>
         </form>
 
-
-        {{-- TOMBOL KONSULTASI MOBILE --}}
         <a href="{{ $waLink ?? route('konsultasi-gratis') }}"
            target="_blank"
            rel="noopener"
            class="block text-center bg-brand-red text-white font-semibold px-5 py-2.5 rounded-full">
-
             {{ __('Konsultasi Gratis') }}
-
         </a>
 
     </div>
 
 </header>
 
+{{-- MAIN CONTENT: BAGIAN INI WAJIB ADA --}}
+<main>
+    @yield('content')
+</main>
 
-   {{-- ============ FOOTER ============ --}}
+{{-- FOOTER --}}
 <footer class="bg-brand-ink text-white mt-24">
 
     <div class="max-w-6xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
 
-        {{-- ==================================================
-             KOLOM 1 - BRAND
-        =================================================== --}}
+        {{-- BRAND --}}
         <div>
-
-            {{-- Logo + Nama Brand --}}
             <div class="flex items-center gap-3 mb-4">
 
-                {{-- Logo Nippon Tomoki --}}
                 <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center">
                     <img
                         src="{{ asset('image/logo.jpeg') }}"
-                        alt="Logo Nippon Tomoki"
+                        alt="{{ __('Logo Nippon Tomoki') }}"
                         class="h-12 w-12 object-contain"
                     >
                 </span>
 
-                {{-- Nama Brand --}}
                 <span class="font-display font-bold text-base leading-tight">
                     Nippon Tomoki Indonesia
                 </span>
 
             </div>
 
-            {{-- Deskripsi --}}
             <p class="text-sm text-white/60 leading-relaxed">
-                Lembaga pelatihan yang unggul dalam mencetak lulusan tenaga kerja
-                yang profesional dan berkepribadian, siap bersaing di pasar global.
+                {{ __('Lembaga pelatihan yang unggul dalam mencetak lulusan tenaga kerja yang profesional dan berkepribadian, siap bersaing di pasar global.') }}
             </p>
-
         </div>
 
-
-        {{-- ==================================================
-             KOLOM 2 - MENU UTAMA
-        =================================================== --}}
+        {{-- MENU UTAMA --}}
         <div>
-
             <h3 class="font-display font-bold text-base mb-5">
-                Menu Utama
+                {{ __('Menu Utama') }}
             </h3>
 
             <ul class="space-y-3 text-sm text-white/60">
-
-                <li>
-                    <a
-                        href="{{ route('beranda') }}"
-                        class="hover:text-white transition"
-                    >
-                        Beranda
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('tentang-kami') }}"
-                        class="hover:text-white transition"
-                    >
-                        Tentang Kami
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('layanan') }}"
-                        class="hover:text-white transition"
-                    >
-                        Layanan
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('galeri') }}"
-                        class="hover:text-white transition"
-                    >
-                        Galeri
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('kontak') }}"
-                        class="hover:text-white transition"
-                    >
-                        Kontak
-                    </a>
-                </li>
-
+                <li><a href="{{ route('beranda') }}" class="hover:text-white transition">{{ __('Beranda') }}</a></li>
+                <li><a href="{{ route('tentang-kami') }}" class="hover:text-white transition">{{ __('Tentang Kami') }}</a></li>
+                <li><a href="{{ route('layanan') }}" class="hover:text-white transition">{{ __('Layanan') }}</a></li>
+                <li><a href="{{ route('galeri') }}" class="hover:text-white transition">{{ __('Galeri') }}</a></li>
+                <li><a href="{{ route('kontak') }}" class="hover:text-white transition">{{ __('Kontak') }}</a></li>
             </ul>
-
         </div>
 
-
-        {{-- ==================================================
-             KOLOM 3 - PROGRAM KAMI
-        =================================================== --}}
+        {{-- PROGRAM --}}
         <div>
-
             <h3 class="font-display font-bold text-base mb-5">
-                Program Kami
+                {{ __('Program Kami') }}
             </h3>
 
             <ul class="space-y-3 text-sm text-white/60">
-
-                <li>
-                    <a
-                        href="{{ route('layanan') }}"
-                        class="hover:text-white transition"
-                    >
-                        Program Matching Job
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('layanan') }}"
-                        class="hover:text-white transition"
-                    >
-                        Program Reguler
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="{{ route('layanan') }}"
-                        class="hover:text-white transition"
-                    >
-                        Program Nihongo Gakkou
-                    </a>
-                </li>
-
+                <li><a href="{{ route('layanan') }}" class="hover:text-white transition">{{ __('Program Matching Job') }}</a></li>
+                <li><a href="{{ route('layanan') }}" class="hover:text-white transition">{{ __('Program Reguler') }}</a></li>
+                <li><a href="{{ route('layanan') }}" class="hover:text-white transition">{{ __('Program Nihongo Gakkou') }}</a></li>
             </ul>
-
         </div>
 
-
-        {{-- ==================================================
-             KOLOM 4 - INFORMASI
-        =================================================== --}}
+        {{-- INFORMASI --}}
         <div>
-
             <h3 class="font-display font-bold text-base mb-5">
-                Informasi
+                {{ __('Informasi') }}
             </h3>
 
             <ul class="space-y-3 text-sm text-white/60">
-
-                <li>
-                    <a
-                        href="#"
-                        class="hover:text-white transition"
-                    >
-                        Kebijakan Privasi
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="#"
-                        class="hover:text-white transition"
-                    >
-                        Syarat & Ketentuan
-                    </a>
-                </li>
-
-                <li>
-                    <a
-                        href="#"
-                        class="hover:text-white transition"
-                    >
-                        FAQ
-                    </a>
-                </li>
-
+                <li><a href="#" class="hover:text-white transition">{{ __('Kebijakan Privasi') }}</a></li>
+                <li><a href="#" class="hover:text-white transition">{{ __('Syarat & Ketentuan') }}</a></li>
+                <li><a href="#" class="hover:text-white transition">{{ __('FAQ') }}</a></li>
             </ul>
-
         </div>
 
     </div>
 
-
-    {{-- ==================================================
-         COPYRIGHT
-    =================================================== --}}
+    {{-- COPYRIGHT --}}
     <div class="border-t border-white/10">
-
         <div class="max-w-6xl mx-auto px-6 py-5">
-
             <p class="text-xs text-white/50 text-center">
                 &copy; {{ date('Y') }} Indonesia Nippon Tomoki.
-                Semua hak cipta dilindungi.
+                {{ __('Semua hak cipta dilindungi.') }}
             </p>
-
         </div>
-
     </div>
 
 </footer>
 
-    {{-- Floating WhatsApp button, selalu terlihat --}}
-    <a href="{{ $waLink ?? route('konsultasi-gratis') }}" target="_blank" rel="noopener"
-       class="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center h-14 w-14 rounded-full bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-redDark transition-colors"
-       aria-label="Konsultasi gratis via WhatsApp">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.148.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-            <path d="M12.001 2C6.478 2 2 6.478 2 12c0 1.98.579 3.828 1.579 5.38L2 22l4.75-1.55A9.94 9.94 0 0012.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2zm0 18.2a8.18 8.18 0 01-4.17-1.14l-.3-.18-3.12 1.02 1.03-3.04-.2-.31A8.17 8.17 0 013.8 12c0-4.53 3.69-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.199 8.2z"/>
-        </svg>
-    </a>
+{{-- FLOATING WHATSAPP --}}
+<a href="{{ $waLink ?? route('konsultasi-gratis') }}"
+   target="_blank"
+   rel="noopener"
+   class="fixed bottom-6 right-6 z-50 inline-flex items-center justify-center h-14 w-14 rounded-full bg-brand-red text-white shadow-lg shadow-brand-red/30 hover:bg-brand-redDark transition-colors"
+    aria-label="{{ __('Konsultasi Gratis via WhatsApp') }}">
 
-    <script>
-        document.getElementById('menuBtn')?.addEventListener('click', () => {
-            document.getElementById('mobileMenu')?.classList.toggle('hidden');
-        });
-    </script>
+    <svg xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="currentColor"
+         class="h-7 w-7">
 
-    @stack('scripts')
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.148.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12.001 2C6.478 2 2 6.478 2 12c0 1.98.579 3.828 1.579 5.38L2 22l4.75-1.55A9.94 9.94 0 0012.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2zm0 18.2a8.18 8.18 0 01-4.17-1.14l-.3-.18-3.12 1.02 1.03-3.04-.2-.31A8.17 8.17 0 013.8 12c0-4.53 3.69-8.2 8.2-8.2s8.2 3.67 8.2 8.2-3.68 8.2-8.199 8.2z"/>
+    </svg>
+</a>
+
+{{-- MOBILE MENU SCRIPT --}}
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
+
+        const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', String(!expanded));
+    });
+</script>
+
+@stack('scripts')
+
 </body>
 </html>

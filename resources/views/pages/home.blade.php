@@ -1,7 +1,7 @@
 
 @extends('layouts.app')
 
-@section('title', 'Nippon Tomoki Indonesia — Rencanakan Masa Depanmu Bersama Kami')
+@section('title', __('Nippon Tomoki Indonesia — Rencanakan Masa Depanmu Bersama Kami'))
 
 @section('content')
 
@@ -12,7 +12,7 @@
         <div class="pointer-events-none absolute inset-0 z-0">
             <img
                 src="{{ asset('image/background.png') }}"
-                alt=""
+                        alt=""
                 aria-hidden="true"
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 style="filter: blur(1px); transform: scale(1.01);"
@@ -39,18 +39,16 @@
 
                     <p class="mb-4 inline-flex items-center gap-2 text-sm font-medium text-brand-red">
                         <span class="h-2 w-2 shrink-0 rounded-full bg-brand-red"></span>
-                        Lembaga Pelatihan Bahasa &amp; Kerja Jepang
+                        {{ __('Lembaga Pelatihan Bahasa & Kerja Jepang') }}
                     </p>
 
                     <h1 class="mb-5 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-[3rem] lg:leading-[1.12]">
-                        Rencanakan masa depanmu bersama
+                        {{ __('Rencanakan masa depanmu bersama') }}
                         <span class="text-brand-red">Nippon Tomoki Indonesia</span>
                     </h1>
 
                     <p class="mb-6 max-w-lg text-base leading-relaxed text-brand-gray sm:text-lg">
-                        Kami membekali calon pekerja migran dengan bahasa,
-                        keterampilan, dan kesiapan mental untuk berkarir di Jepang
-                        secara legal dan terarah.
+                        {{ __('Kami membekali calon pekerja migran dengan bahasa, keterampilan, dan kesiapan mental untuk berkarir di Jepang secara legal dan terarah.') }}
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 sm:gap-4">
@@ -61,7 +59,7 @@
                             rel="noopener noreferrer"
                             class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-5 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-redDark sm:px-6 sm:text-base"
                         >
-                            Konsultasi Gratis
+                            {{ __('Konsultasi Gratis') }}
 
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -83,7 +81,7 @@
                             href="{{ route('layanan') }}"
                             class="text-sm font-semibold text-brand-ink transition-colors hover:text-brand-red sm:text-base"
                         >
-                            Lihat program pelatihan
+                            {{ __('Lihat program pelatihan') }}
                         </a>
 
                     </div>
@@ -99,13 +97,24 @@
 
                         <img
                             src="{{ asset('image/p1.png') }}"
-                            alt="Peserta pelatihan Nippon Tomoki Indonesia"
+                            alt="{{ __('Peserta pelatihan Nippon Tomoki Indonesia') }}"
+                            class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-700"
+                        >
+
+                        <img
+                            src="{{ asset('image/brosursatu.jpg') }}"
+                            alt="{{ __('Brosur Nippon Tomoki satu') }}"
+                            class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-700"
+                        >
+                         <img
+                            src="{{ asset('image/brosurdua.jpg') }}"
+                            alt="{{ __('Brosur Nippon Tomoki dua') }}"
                             class="hero-slide absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-700"
                         >
 
                         <img
                             src="{{ asset('image/profession.png') }}"
-                            alt="Peserta pelatihan berbagai profesi"
+                            alt="{{ __('Peserta pelatihan berbagai profesi') }}"
                             class="hero-slide absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700"
                         >
 
@@ -116,7 +125,7 @@
                                 type="button"
                                 class="hero-dot h-2.5 w-7 rounded-full bg-white transition-all"
                                 data-slide="0"
-                                aria-label="Tampilkan foto pertama"
+                                aria-label="{{ __('Tampilkan foto pertama') }}"
                                 aria-current="true"
                             ></button>
 
@@ -124,7 +133,7 @@
                                 type="button"
                                 class="hero-dot h-2.5 w-2.5 rounded-full bg-white/60 transition-all"
                                 data-slide="1"
-                                aria-label="Tampilkan foto kedua"
+                                aria-label="{{ __('Tampilkan foto kedua') }}"
                                 aria-current="false"
                             ></button>
 
@@ -146,7 +155,7 @@
                     <div class="overflow-hidden rounded-2xl shadow-xl">
                         <img
                             src="{{ asset('image/p2.png') }}"
-                            alt="Instruktur bahasa Jepang sedang memberikan konsultasi"
+                            alt="{{ __('Instruktur bahasa Jepang sedang memberikan konsultasi') }}"
                             class="h-64 w-full object-cover sm:h-80 md:h-72 lg:h-80"
                             loading="lazy"
                         >
@@ -155,13 +164,13 @@
                     {{-- Statistik program --}}
                     <div class="absolute -right-2 -top-4 rounded-xl bg-white px-4 py-3 text-center shadow-lg sm:-right-3 sm:px-5">
                         <p class="font-display text-xl font-bold text-brand-red">3</p>
-                        <p class="text-xs text-brand-gray">Program Unggulan</p>
+                        <p class="text-xs text-brand-gray">{{ __('Program Unggulan') }}</p>
                     </div>
 
                     {{-- Statistik alumni --}}
                     <div class="absolute -bottom-4 left-3 rounded-xl bg-white px-4 py-3 text-center shadow-lg sm:-left-3 sm:px-5">
                         <p class="font-display text-xl font-bold text-brand-red">45+</p>
-                        <p class="text-xs text-brand-gray">Alumni Sukses</p>
+                        <p class="text-xs text-brand-gray">{{ __('Alumni Sukses') }}</p>
                     </div>
 
                 </div>
@@ -170,39 +179,35 @@
                 <div class="order-2 min-w-0 pt-2 md:pt-0">
 
                     <p class="mb-3 text-sm font-semibold text-brand-red">
-                        Tentang Nippon Tomoki Indonesia
+                        {{ __('Tentang Nippon Tomoki Indonesia') }}
                     </p>
 
                     <h2 class="mb-4 font-display text-2xl font-bold leading-snug sm:text-3xl">
-                        Wujudkan impian berkarir di Jepang
+                        {{ __('Wujudkan impian berkarir di Jepang') }}
                     </h2>
 
                     <p class="mb-6 text-sm leading-relaxed text-brand-gray sm:text-base">
-                        Nippon Tomoki Indonesia adalah lembaga pelatihan bahasa Jepang
-                        yang berfokus pada pembentukan tenaga kerja profesional dan
-                        berkepribadian. Kami berkomitmen menghasilkan SDM yang mahir
-                        dan berdaya saing di pasar global melalui program pelatihan
-                        berbasis kompetensi.
+                        {{ __('Nippon Tomoki Indonesia adalah lembaga pelatihan bahasa Jepang yang berfokus pada pembentukan tenaga kerja profesional dan berkepribadian. Kami berkomitmen menghasilkan SDM yang mahir dan berdaya saing di pasar global melalui program pelatihan berbasis kompetensi.') }}
                     </p>
 
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
 
                         @foreach ([
                             [
-                                'title' => 'Siap Bersaing Global',
-                                'desc' => 'Mencetak lulusan yang siap bersaing di pasar kerja global, khususnya Jepang.'
+                                'title' => __('Siap Bersaing Global'),
+                                'desc' => __('Mencetak lulusan yang siap bersaing di pasar kerja global, khususnya Jepang.')
                             ],
                             [
-                                'title' => 'Legal & Terpercaya',
-                                'desc' => 'Berkomitmen menjalankan pelatihan dan penyaluran kerja sesuai ketentuan yang berlaku.'
+                                'title' => __('Legal & Terpercaya'),
+                                'desc' => __('Berkomitmen menjalankan pelatihan dan penyaluran kerja sesuai ketentuan yang berlaku.')
                             ],
                             [
-                                'title' => 'Program Inovatif',
-                                'desc' => 'Mengembangkan program pelatihan yang inovatif dan berbasis kompetensi.'
+                                'title' => __('Program Inovatif'),
+                                'desc' => __('Mengembangkan program pelatihan yang inovatif dan berbasis kompetensi.')
                             ],
                             [
-                                'title' => 'Instruktur Berpengalaman',
-                                'desc' => 'Didukung pengajar yang membantu peserta mempersiapkan kemampuan bahasa Jepang.'
+                                'title' => __('Instruktur Berpengalaman'),
+                                'desc' => __('Didukung pengajar yang membantu peserta mempersiapkan kemampuan bahasa Jepang.')
                             ],
                         ] as $item)
 
@@ -241,11 +246,11 @@
             <div class="text-center md:text-left">
 
                 <h2 class="mb-2 font-display text-2xl font-bold leading-snug sm:text-3xl">
-                    Siap memulai langkah pertamamu ke Jepang?
+                    {{ __('Siap memulai langkah pertamamu ke Jepang?') }}
                 </h2>
 
                 <p class="text-sm leading-relaxed text-white/80 sm:text-base">
-                    Konsultasi gratis, langsung terhubung dengan tim kami lewat WhatsApp.
+                    {{ __('Konsultasi gratis, langsung terhubung dengan tim kami lewat WhatsApp.') }}
                 </p>
 
             </div>
@@ -256,7 +261,7 @@
                 rel="noopener noreferrer"
                 class="inline-flex shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-red transition-colors hover:bg-brand-sand sm:text-base"
             >
-                Konsultasi Gratis via WhatsApp
+                {{ __('Konsultasi Gratis via WhatsApp') }}
             </a>
 
         </div>

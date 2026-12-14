@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Nippon Tomoki Indonesia — Rencanakan Masa Depanmu Bersama Kami')
+@section('title', __('Galeri — Nippon Tomoki Indonesia'))
 
 @section('content')
 
@@ -16,16 +16,15 @@
     <div class="max-w-6xl mx-auto px-6 mb-10 text-center">
 
         <span class="inline-block mb-3 text-sm font-semibold tracking-wider uppercase text-brand-red">
-            Galeri
+            {{ __('Galeri') }}
         </span>
 
         <h1 class="font-display text-3xl md:text-4xl font-bold text-brand-ink">
-            Fasilitas & Kegiatan
+            {{ __('Fasilitas & Kegiatan') }}
         </h1>
 
         <p class="mt-3 text-brand-gray max-w-2xl mx-auto">
-            Lihat berbagai fasilitas dan kegiatan yang tersedia
-            di LPK Indonesia Nippon Tomoki.
+            {{ __('Lihat berbagai fasilitas dan kegiatan yang tersedia di LPK Indonesia Nippon Tomoki.') }}
         </p>
 
     </div>
@@ -50,7 +49,7 @@
                        text-2xl text-brand-ink
                        hover:bg-brand-red hover:text-white
                        transition duration-300"
-                aria-label="Galeri sebelumnya"
+                aria-label="{{ __('Galeri sebelumnya') }}"
             >
                 &#10094;
             </button>
@@ -144,7 +143,7 @@
                             </h3>
 
                             <p class="mt-2 text-sm leading-relaxed text-brand-gray">
-                                {{ $image['description'] ?? 'Fasilitas dan Kegiatan di LPK Indonesia Nippon Tomoki.' }}
+                                {{ $image['description'] ?? __('Fasilitas dan Kegiatan di LPK Indonesia Nippon Tomoki.') }}
                             </p>
 
                         </div>
@@ -168,7 +167,7 @@
                        text-2xl text-brand-ink
                        hover:bg-brand-red hover:text-white
                        transition duration-300"
-                aria-label="Galeri berikutnya"
+                aria-label="{{ __('Galeri berikutnya') }}"
             >
                 &#10095;
             </button>
@@ -197,7 +196,7 @@
             </svg>
 
             <span>
-                Geser untuk melihat fasilitas dan kegiatan lainnya
+                {{ __('Geser untuk melihat fasilitas dan kegiatan lainnya') }}
             </span>
 
         </div>
@@ -233,7 +232,7 @@
                shadow-lg
                hover:bg-white
                transition duration-300"
-        aria-label="Tutup galeri"
+        aria-label="{{ __('Tutup galeri') }}"
     >
         &times;
     </button>
@@ -252,7 +251,7 @@
                shadow-lg
                hover:bg-white
                transition duration-300"
-        aria-label="Foto sebelumnya"
+        aria-label="{{ __('Foto sebelumnya') }}"
     >
         &#10094;
     </button>
@@ -308,7 +307,7 @@
                shadow-lg
                hover:bg-white
                transition duration-300"
-        aria-label="Foto berikutnya"
+        aria-label="{{ __('Foto berikutnya') }}"
     >
         &#10095;
     </button>

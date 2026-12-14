@@ -11,7 +11,13 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next): Response
     {
-        App::setLocale(session('locale', 'id'));
+        $locale = session('locale', 'id');
+
+        if (!in_array($locale, ['id', 'ja'], true)) {
+            $locale = 'id';
+        }
+
+        App::setLocale($locale);
 
         return $next($request);
     }

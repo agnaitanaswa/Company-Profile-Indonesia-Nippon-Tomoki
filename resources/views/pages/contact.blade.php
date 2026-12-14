@@ -1,21 +1,21 @@
 @extends('layouts.app')
 
-@section('title', 'Kontak — Nippon Tomoki Indonesia')
+@section('title', __('Kontak — Nippon Tomoki Indonesia'))
 
 @section('content')
 
     <section class="bg-brand-sand">
         <div class="max-w-6xl mx-auto px-6 py-16">
-            <p class="text-sm font-semibold text-brand-red mb-3">Kontak</p>
+            <p class="text-sm font-semibold text-brand-red mb-3">{{ __('Kontak') }}</p>
             <h1 class="font-display text-4xl font-bold max-w-2xl leading-tight">
-                Hubungi kami, konsultasi selalu gratis
+                {{ __('Hubungi kami, konsultasi selalu gratis') }}
             </h1>
         </div>
     </section>
 
     <section class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-14">
         <div>
-            <h2 class="font-display text-2xl font-bold mb-6">Informasi Kontak</h2>
+            <h2 class="font-display text-2xl font-bold mb-6">{{ __('Informasi Kontak') }}</h2>
             <ul class="space-y-6">
                 <li class="flex gap-4">
                     <span class="h-10 w-10 rounded-full bg-brand-red/10 flex items-center justify-center shrink-0">
@@ -25,7 +25,7 @@
                         </svg>
                     </span>
                     <div>
-                        <p class="font-semibold mb-1">Alamat</p>
+                        <p class="font-semibold mb-1">{{ __('Alamat') }}</p>
                         <p class="text-sm text-brand-gray leading-relaxed">
                             Perum Alana Home Ruby No.7<br>
                             Ngablak, Kroyo, Kec. Karangmalang, Kabupaten Sragen<br>
@@ -40,7 +40,7 @@
                         </svg>
                     </span>
                     <div>
-                        <p class="font-semibold mb-1">Telepon / WhatsApp</p>
+                        <p class="font-semibold mb-1">{{ __('Telepon / WhatsApp') }}</p>
                         <a href="{{ $waLink }}" target="_blank" rel="noopener" class="text-sm text-brand-gray hover:text-brand-red">
                             0851-8857-4085
                         </a>
@@ -53,7 +53,7 @@
                         </svg>
                     </span>
                     <div>
-                        <p class="font-semibold mb-1">Email</p>
+                        <p class="font-semibold mb-1">{{ __('Email') }}</p>
                         <p class="text-sm text-brand-gray">Indonesianippontomoki@gmail.com</p>
                     </div>
                 </li>
@@ -61,31 +61,31 @@
 
             <a href="{{ $waLink }}" target="_blank" rel="noopener"
                class="mt-10 inline-flex items-center gap-2 bg-brand-red hover:bg-brand-redDark text-white font-semibold px-7 py-3.5 rounded-full transition-colors">
-                Chat via WhatsApp
+                {{ __('Chat via WhatsApp') }}
             </a>
         </div>
 
         {{-- ============ FORM (opsional, kirim data via route terpisah bila dibutuhkan) ============ --}}
         <div class="bg-brand-sand rounded-[1.5rem] p-8">
-            <h2 class="font-display text-xl font-bold mb-6">Atau kirim pesan singkat</h2>
+            <h2 class="font-display text-xl font-bold mb-6">{{ __('Atau kirim pesan singkat') }}</h2>
             <form action="{{ route('konsultasi-gratis') }}" method="GET" class="space-y-4">
                 <div>
-                    <label class="block text-sm font-medium mb-1.5" for="nama">Nama</label>
+                    <label class="block text-sm font-medium mb-1.5" for="nama">{{ __('Nama') }}</label>
                     <input type="text" id="nama" name="nama" required
                            class="w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium mb-1.5" for="pesan">Pesan</label>
+                    <label class="block text-sm font-medium mb-1.5" for="pesan">{{ __('Pesan') }}</label>
                     <textarea id="pesan" name="pesan" rows="4" required
                               class="w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-red"
-                              placeholder="Saya ingin bertanya tentang program..."></textarea>
+                              placeholder="{{ __('Saya ingin bertanya tentang program...') }}"></textarea>
                 </div>
                 <p class="text-xs text-brand-gray">
-                    Pesan ini akan meneruskanmu langsung ke WhatsApp tim kami.
+                    {{ __('Pesan ini akan meneruskanmu langsung ke WhatsApp tim kami.') }}
                 </p>
                 <button type="submit"
                         class="w-full bg-brand-red hover:bg-brand-redDark text-white font-semibold py-3.5 rounded-full transition-colors">
-                    Kirim &amp; Lanjut ke WhatsApp
+                    {{ __('Kirim & Lanjut ke WhatsApp') }}
                 </button>
             </form>
         </div>
